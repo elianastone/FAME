@@ -165,9 +165,55 @@ Geometrically for \(b>a\), as \(x\) varies from \(a\) to \(b\) the function \(f(
 \end{tikzpicture}
 \end{center}
 
-\section{More Tools for Integration}
+This rule also applies when a function is multiplied 
+by a constant $k$. In this case, the constant can be factored out of the integral.
+\[
+\int kf(x)\,dx=k\int f(x)\,dx
+\]
 
-So far in class review, we have considered the integration of a constant function, where the height remains the same as $x$ changes. Now consider the case where the height varies as a function of $x$.
+\subsection{A note on the constant of integration}
+
+Remember that the derivative of any constant is zero. For example,
+consider the following three functions.
+
+\[
+F(x)=x^2, \quad G(x)=x^2+5, \quad H(x)=x^2-3.
+\]
+
+Although these are different functions, they all have the same
+derivative.
+
+\[
+F'(x)=G'(x)=H'(x)=2x.
+\]
+
+Therefore, when we integrate $2x$, we have no way of knowing 
+what constant was present in the original function before 
+differentiation. In fact, there are infinitely many functions 
+whose derivative is $2x$. To account for all of these possible functions, we write
+
+\[
+\int 2x\,dx=x^2+C,
+\]
+
+where $C$ is an arbitrary constant called the 
+\textbf{constant of integration}. Graphically, changing the value of $C$ shifts the function vertically without changing its slope at any point. For definite integrals, the constant of integration cancels out 
+when we evaluate the integral at its upper and lower bounds.
+
+\[
+\int_a^b f(x)\,dx
+=
+[F(b)+C]-[F(a)+C]
+=
+F(b)-F(a).
+\]
+
+This is why we include $+C$ in our solution to an indefinite 
+integral but not to a definite integral.
+
+\section{More tools for Integration}
+
+In our warmup, we considered the integration of a constant function where the height remains the same as $x$ changes. Now consider the case where the height varies as a function of $x$.
 
 Remember that integration is the reverse process of differentiation. 
 If $F'(x)=f(x)$, then
@@ -283,7 +329,9 @@ We can then rewrite the original integral as
 \int f(u)\,du.
 \]
 
-Once we integrate with respect to $u$, we substitute the expression for $u$ back into our answer.
+Once we integrate with respect to $u$, we substitute the original
+expression for $u$ back into our result to get an antiderivative
+in terms of the original variable, $x$.
 
 \subsection{Example: Exponential Decay}
 
@@ -315,8 +363,7 @@ This apparent paradox can be handled using the concept of
 a limit. An infinite number of progressively smaller 
 quantities can sum to a finite value. Improper integrals follow a similar principle except that we are summing quantities continuously rather than discretely.
 
-Therefore, we can evaluate this integral by first considering a finite 
-upper bound, $T$, and then taking the limit as $T$ approaches 
+Therefore, we can evaluate the integral in the example by first considering a finite upper bound, $T$, and then taking the limit as $T$ approaches 
 infinity.
 
 \[
@@ -341,13 +388,13 @@ u=-rt.
 \textbf{Step 2: Differentiate the substitution.}
 
 \[
-\frac{du}{dt}=-r.
+\frac{du}{dt}=-r
 \]
 
 \textbf{Step 3: Rearrange for $dt$.}
 
 \[
-dt=-\frac{1}{r}\,du.
+dt=-\frac{1}{r}\,du
 \]
 
 \textbf{Step 4: Substitute $u$ and $dt$ into the integral.}
@@ -355,7 +402,7 @@ dt=-\frac{1}{r}\,du.
 \[
 \int e^{-rt}\,dt
 =
-\int e^u\left(-\frac{1}{r}\right)\,du.
+\int e^u\left(-\frac{1}{r}\right)\,du
 \]
 
 Using the constant rule,
@@ -367,13 +414,13 @@ Using the constant rule,
 \textbf{Step 5: Integrate with respect to $u$.}
 
 \[
-=-\frac{1}{r}e^u+C.
+=-\frac{1}{r}e^u+C
 \]
 
 \textbf{Step 6: Substitute back our expression for $u$ to get the final antiderivative.}
 
 \[
-\int e^{-rt}\,dt=-\frac{1}{r}e^{-rt}+C.
+\int e^{-rt}\,dt=-\frac{1}{r}e^{-rt}+C
 \]
 
 We can evaluate whether we got it right by differentiating.
@@ -384,7 +431,7 @@ We can evaluate whether we got it right by differentiating.
 =
 -\frac{1}{r}(-r)e^{-rt}
 =
-e^{-rt}.
+e^{-rt}
 \]
 
 \textbf{Step 7: Evaluating the improper integral}
@@ -415,7 +462,7 @@ Next, take the limit as $T$ approaches infinity.
 \int_0^\infty e^{-rt}\,dt
 =
 \lim_{T\to\infty}
-\frac{1-e^{-rT}}{r}.
+\frac{1-e^{-rT}}{r}
 \]
 
 Because $r>0$, as $T\to\infty$ the exponent $rT$ 
@@ -429,10 +476,8 @@ as a reciprocal gives
 =0.
 \]
 
-Intuitively, as the denominator grows without bound, 
-the fraction becomes arbitrarily small and approaches zero.
-
-Therefore,
+Intuitively, as the denominator grows infinitely, 
+the fraction becomes arbitrarily small and approaches zero. Therefore,
 
 \[
 \int_0^\infty e^{-rt}\,dt=\frac{1}{r}.
@@ -514,7 +559,7 @@ Rearranging to isolate the second integral gives
 \[
 \int F(x)G'(x)\,dx
 =
-F(x)G(x)-\int F'(x)G(x)\,dx
+F(x)G(x)-\int F'(x)G(x)\,dx.
 \]
 
 This is the integration by parts formula. Notice that we 
@@ -630,7 +675,7 @@ We can check our answer again by differentiating it using the
 product rule.
 
 \[
-\frac{d}{dx}(xe^x-e^x)
+\frac{d}{dx}(xe^x-e^x + C)
 =
 e^x+xe^x-e^x
 =
@@ -657,7 +702,7 @@ For example,
 &=\left[xe^x\right]_0^1-\left[e^x\right]_0^1\\
 & =[(1)(e^1) - (0)(e^0)] -[e^1 - e^0]\\
 &=e-(e-1)\\
-&=1.
+&=1
 \end{aligned}
 \]
 

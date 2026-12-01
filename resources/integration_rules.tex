@@ -1,0 +1,94 @@
+\documentclass[12pt]{article}
+
+\usepackage[paper=letterpaper,margin=2.5cm]{geometry}
+
+%% Math and math fonts
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+
+% Title placement
+\usepackage{titling}
+\setlength{\droptitle}{-5.4em}
+\pretitle{\centering\LARGE}
+\posttitle{\par\centering\vspace{0.4em}}
+\preauthor{\centering\normalsize}
+\postauthor{\par\centering\vspace{-1em}}
+\predate{\centering\normalsize}
+\postdate{\par\centering\vspace{-1em}}
+
+% Paragraph spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\title{Rules of Integration}
+\date{}
+
+\begin{document}
+\maketitle
+
+If $F'(x)=f(x)$, then
+\[
+\int f(x)\,dx=F(x)+C,
+\]
+where $C$ is an arbitrary constant of integration.
+
+\textbf{1. Constant Rule:} The integral of a constant $k$ is
+\(\displaystyle\int k\,dx=kx+C\).
+
+\textbf{2. Constant Multiple Rule:} When a function is multiplied 
+by a constant $k$, the constant can be factored out of the integral.
+\[
+\int kf(x)\,dx=k\int f(x)\,dx
+\]
+
+\textbf{3. Power Rule:} The integral of $kx^n$, where $k$ and $n$ are constants, is
+\[
+\int kx^n\,dx=\frac{kx^{n+1}}{n+1}+C,\quad n\neq -1.
+\]
+
+\textbf{4. Sum and Difference Rule:} Integrate term by term,
+\[
+\int [f(x)\pm g(x)]\,dx=\int f(x)\,dx\pm\int g(x)\,dx
+\].
+
+\textbf{5. Natural Log Rule:} When $x$ is to the power of $-1$,
+\(
+\displaystyle\int\frac{1}{x}\,dx=\ln|x|+C,\quad x\neq 0
+\).
+
+\textbf{6. Exponential Rule:} For a constant $k\neq 0$,
+\(
+\displaystyle\int e^{kx}\,dx=\frac{1}{k}e^{kx}+C
+\).
+
+\textbf{7. Trig Rules:}
+\(
+\displaystyle\int \cos(x)\,dx=\sin(x)+C
+\) and
+\(
+\displaystyle\int \sin(x)\,dx=-\cos(x)+C
+\).
+
+\textbf{8. Substitution (Reverse Chain Rule):} Let $u=g(x)$, so $du=g'(x)\,dx$. Then
+\[
+\int f(g(x))g'(x)\,dx=\int f(u)\,du=F(g(x))+C,
+\quad F'=f.
+\]
+
+\textbf{9. Integration by Parts (Reverse Product Rule):}
+\[
+\int F(x)G'(x)\,dx=F(x)G(x)-\int F'(x)G(x)\,dx.
+\]
+\[\text{Equivalently, } \displaystyle\int u\,dv=vu-\int v\,du.\]
+
+\textbf{10. Fundamental Theorem of Calculus:} If $F'(x)=f(x)$ and $f$ is continuous,
+\[
+\int_a^b f(x)\,dx=\left[F(x)\right]_a^b=F(b)-F(a).
+\]
+
+\textbf{11. Improper Integrals:} An infinite upper bound is evaluated using a limit.
+\[
+\int_a^\infty f(x)\,dx=\lim_{T\to\infty}\int_a^T f(x)\,dx
+\]
+provided the limit exists and is finite.
+
+\end{document}

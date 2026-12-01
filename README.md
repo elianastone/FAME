@@ -52,3 +52,6 @@ Email: mariana.camacho\@yale.edu & eliana.stone\@yale.edu
 
 ### Class Nine (Dec 1) -- Aggregation and Comparisons in Environmental Systems
 - [class notes](class_notes/class_9/class_9.pdf): Constant rule of integration, addition and aubtraction rules of integration, Integration by Substitution, Integration by Parts (IBP)
+
+### Integration Rules Cheat Sheet
+- [handout](resources/integration_rules.pdf)
