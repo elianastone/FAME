@@ -49,3 +49,6 @@ Email: mariana.camacho\@yale.edu & eliana.stone\@yale.edu
 
 ### Class Eight (Nov 19) -- Math of Environmental Change (cont.) & Aggregation and Comparisons in Environmental Systems
 - [class notes](class_notes/class_8/class_8.pdf): Implicit Function Theorem (cont.), elasticities, introduction to aggregation, Reimann sum, definite and indefinite integrals
+
+### Class Nine (Dec 1) -- Aggregation and Comparisons in Environmental Systems
+- [class notes](class_notes/class_9/class_9.pdf): Constant rule of integration, addition and aubtraction rules of integration, Integration by Substitution, Integration by Parts (IBP)

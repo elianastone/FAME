@@ -1,0 +1,665 @@
+\documentclass[12pt]{article}
+
+\usepackage[paper=letterpaper,margin=2.5cm]{geometry} % Set Margins
+
+%% Math and math fonts
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{bbold} % for \mathbbm{1}
+
+% date
+\usepackage[nodayofweek]{datetime}
+
+% Color
+\usepackage{color, xcolor}
+
+% Misc
+\usepackage{environ}  % \collect@body in asmmath
+\usepackage{graphicx} % \includegraphics options
+\usepackage{mdframed} % text boxes
+\usepackage{indentfirst} % Indent first paragraph after section header
+\usepackage[shortlabels]{enumitem} % Control enumerate items with [(a)]
+\usepackage{comment} % Comments
+\usepackage{fancyhdr} % Headers and footers
+
+% Tables
+\usepackage{array}
+
+% Sub-figures and figure placement
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float} 
+
+% Graphing
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz}
+
+% Title Placement
+\usepackage{titling}
+\setlength{\droptitle}{-6em}
+
+%set indent to 
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+% Hyper refs
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor  = blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor = blue,
+    anchorcolor = blue
+}
+
+% % Citation management
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+\setcitestyle{authordate,open={(},close={)}}
+
+% % Move the header up
+\usepackage{titling}
+\posttitle{\par\centering}
+\preauthor{\centering\normalsize}
+\postauthor{\par\centering\vspace{-1em}}
+\predate{\centering\normalsize}
+\postdate{\par\centering\vspace{-1em}}
+
+% ----------------------------------------
+% TITLE
+% ----------------------------------------
+
+\pagestyle{fancy}
+
+\lhead{Stone}
+\chead{Class Nine}
+\rhead{FAME}
+
+\title{FAME Class 9 Notes -- The Math of Environmental Change}
+\author{Eliana Stone}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Annoucements}
+\begin{itemize}
+    \item \textbf{Eli's office hours change this week:} Friday, Dec 4 from 12:30 to 2pm instead, no office hours on Wednesday, Dec 2
+    \item \textbf{Problem Set 2 answer key changes:}
+    \begin{itemize}
+        \item \textbf{1E)} The answer is missing an extra 0 and should be 0.002956T instead of 0.02956T, but the rest of the solution is correct. 
+        \item \textbf{4A)} The denominator of $F’(x)$ should be $[(1+x) (c +x)]^2$ not $[(1+x)(x +x)]^2$, but the rest of the solution is correct because we rely on the numerator.
+        \item There’s also two places where the answers are correct, but the explanation isn’t:
+        \begin{itemize}
+            \item \textbf{3C)} Instead of being determined by $zx > \text{ or } < 2$, with the numerator $z^2x^2-2zx+2$, if we complete the square we get $z^2x^2-2zx+2=(zx-1)^2+1$. Since that first term is squared, the numerator will be positive regardless of the sign of $x$. Therefore, in the denominator, $yx^3$ has to be non-zero. Since $y > 0$ as defined in the question, $x^3$ has to be greater than 0 which means $x > 0$. Lastly, even though concavity changes at $x = 0$ there is no inflection point because the equation is undefined at $x = 0$, since we can't have the denominator be 0.
+            \item \textbf{4B)} The second derivative is $F''(x)=\frac{2ab(x^3-3cx-c^2-c)} {(1+x)^3(c+x)^3} $, but the answer to the question on convexity/concavity is still correct. I think this might have been caused by the typo in 4A.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\section{Review from last class}
+
+\subsection{Constant Rule of Integration}
+
+The constant rule of integration states that the integral 
+of a constant $k$ with respect to $x$ is
+
+\[
+\int k\,dx =  k\int dx = kx+C,
+\]
+
+where $C$ is the constant of integration.
+
+This follows directly from reversing the constant rule of differentiation.
+
+\[
+\frac{d}{dx}(kx+C)=k
+\]
+
+When integrating a constant over an interval from \(a\) to \(b\), the definite integral is equal to the constant multiplied by the length of the interval. For example, integrating the constant \(3\) from \(a\) to \(b\) gives
+
+\[
+\int_a^b 3\,dx
+= \left[3x\right]_a^b
+= 3b-3a
+= 3(b-a).
+\]
+
+Geometrically for \(b>a\), as \(x\) varies from \(a\) to \(b\) the function \(f(x)=3\) remains constant. The area under the function is therefore a rectangle with height \(3\) and width \(b-a\).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+
+    % Shaded area
+    \fill[blue!20] (1,0) rectangle (4,3);
+
+    % Axes
+    \draw[->] (-0.3,0) -- (6,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,4) node[above] {$y$};
+
+    % Constant function
+    \draw[blue,thick] (0,3) -- (5.7,3)
+        node[above] {$f(x)=3$};
+
+    % Left and right boundaries
+    \draw[blue,dashed] (1,0) -- (1,3);
+    \draw[blue,dashed] (4,0) -- (4,3);
+
+    % Axis labels
+    \node[below left] at (0,0) {$0$};
+    \draw (-0.08,3) -- (0.08,3);
+    \node[left] at (0,3) {$3$};
+    \node[below] at (1,0) {$a$};
+    \node[below] at (4,0) {$b$};
+
+    % Area label
+    \node at (2.5,1.7) {Area};
+    \node at (2.5,1.3) {$A=3(b-a)$};
+
+    % Width annotation
+    \draw[<->] (1,-0.5) -- (4,-0.5)
+        node[midway,below] {Width $=b-a$};
+
+\end{tikzpicture}
+\end{center}
+
+\section{More Tools for Integration}
+
+So far in class review, we have considered the integration of a constant function, where the height remains the same as $x$ changes. Now consider the case where the height varies as a function of $x$.
+
+Remember that integration is the reverse process of differentiation. 
+If $F'(x)=f(x)$, then
+
+\[
+\int f(x)\,dx=F(x)+C.
+\]
+
+The function $f(x)$ being integrated is called the \textbf{integrand} 
+and the function $F(x)$ is called its \textbf{antiderivative}.
+
+Just as we have rules to make differentiation easier, there are some more
+rules that we will go over today to simplify integration.
+
+\subsection{Addition and Subtraction Rule}
+
+When two or more functions are being added or subtracted, we can split the integral into separate integrals and integrate each function independently.
+
+\[
+\int [f(x)\pm g(x)]\,dx
+=
+\int f(x)\,dx \pm \int g(x)\,dx
+\]
+
+This rule also applies to definite integrals.
+
+\[
+\int_a^b [f(x)\pm g(x)]\,dx
+=
+\int_a^b f(x)\,dx \pm \int_a^b g(x)\,dx
+\]
+
+\subsubsection{Example}
+
+Consider the following integral:
+
+\[
+\int (2x+3)\,dx.
+\]
+
+Using the addition rule, we can separate the integral into 
+two parts.
+
+\[
+= \int 2x\,dx + \int 3\,dx
+\]
+
+Integrating each term independently gives us
+
+\[
+= x^2+3x+C.
+\]
+
+Notice that we only need one constant of integration, $C$, 
+because the sum of two arbitrary constants is itself an 
+arbitrary constant.
+
+We can evaluate whether we got it right by differentiating.
+
+\[
+\frac{d}{dx}(x^2+3x+C)=2x+3
+\]
+
+
+\section{Integration by Substitution}
+
+Integration by substitution is essentially the reverse of 
+the chain rule.
+
+Remember the chain rule.
+
+\[
+\frac{d}{dx}F(g(x))
+=
+F'(g(x))g'(x).
+\]
+
+Reversing this process gives
+
+\[
+\int F'(g(x))g'(x)\,dx
+=
+F(g(x))+C.
+\]
+
+The idea behind integration by substitution is to replace a more complicated  expression with a simpler variable, usually denoted as $u$. When choosing $u$, look for an expression within the integrand that has its derivative also appears elsewhere in the integrand. A useful
+starting point is to identify a composite function and choose its inner
+function as $u$. As you'll see, integration often requires some creativity. There is not always an obvious choice for $u$, and finding a useful substitution may involve some (potentially frustrating) trial and error. With practice, we'll get better at recognizing patterns and identifying substitutions that efficiently simplify the original integral and keep our work neat.
+
+Now, back to the general formulation of integration by substitution here. Let's pick
+
+\[
+u=g(x).
+\]
+
+Differentiating both sides with respect to $x$ gives
+
+\[
+\frac{du}{dx}=g'(x).
+\]
+
+Treating this like a fraction and rearranging,
+
+\[
+du=g'(x)\,dx.
+\]
+
+We can then rewrite the original integral as
+
+\[
+\int f(g(x))g'(x)\,dx
+=
+\int f(u)\,du.
+\]
+
+Once we integrate with respect to $u$, we substitute the expression for $u$ back into our answer.
+
+\subsection{Example: Exponential Decay}
+
+
+Now, consider the following integral:
+
+\[
+\int_0^\infty e^{-rt}\,dt,
+\]
+
+where $t$ represents time and $r>0$ is a constant discount 
+or decay rate.
+
+An integral with an infinite bound is called an 
+\textbf{improper integral}. How can we calculate the area 
+under a function over an infinitely long period of time? Intuitively, we might expect the area to be infinite. However,  although the interval is infinitely long, the height of the  function becomes progressively smaller as time increases.
+
+Intuition: Consider Zeno's paradox of motion. To reach a destination, 
+one must first travel half the distance, then half the 
+remaining distance, and so on. Although there are infinitely 
+many steps, the total distance is finite.
+
+\[
+\frac{1}{2}+\frac{1}{4}+\frac{1}{8}
++\frac{1}{16}+\cdots=1
+\]
+
+This apparent paradox can be handled using the concept of 
+a limit. An infinite number of progressively smaller 
+quantities can sum to a finite value. Improper integrals follow a similar principle except that we are summing quantities continuously rather than discretely.
+
+Therefore, we can evaluate this integral by first considering a finite 
+upper bound, $T$, and then taking the limit as $T$ approaches 
+infinity.
+
+\[
+\int_0^\infty e^{-rt}\,dt
+=
+\lim_{T\to\infty}\int_0^T e^{-rt}\,dt
+\]
+
+\textbf{Step 1: Choose a substitution.}
+
+Notice that $e^{-rt}$ is a composite function where $-rt$
+is the inner function. Because the derivative of $-rt$ with
+respect to $t$ is simply a constant, choosing $u=-rt$ allows
+us to rewrite the integrand in a simpler form.
+
+Let
+
+\[
+u=-rt.
+\]
+
+\textbf{Step 2: Differentiate the substitution.}
+
+\[
+\frac{du}{dt}=-r.
+\]
+
+\textbf{Step 3: Rearrange for $dt$.}
+
+\[
+dt=-\frac{1}{r}\,du.
+\]
+
+\textbf{Step 4: Substitute $u$ and $dt$ into the integral.}
+
+\[
+\int e^{-rt}\,dt
+=
+\int e^u\left(-\frac{1}{r}\right)\,du.
+\]
+
+Using the constant rule,
+
+\[
+=-\frac{1}{r}\int e^u\,du.
+\]
+
+\textbf{Step 5: Integrate with respect to $u$.}
+
+\[
+=-\frac{1}{r}e^u+C.
+\]
+
+\textbf{Step 6: Substitute back our expression for $u$ to get the final antiderivative.}
+
+\[
+\int e^{-rt}\,dt=-\frac{1}{r}e^{-rt}+C.
+\]
+
+We can evaluate whether we got it right by differentiating.
+
+\[
+\frac{d}{dt}
+\left(-\frac{1}{r}e^{-rt}+C\right)
+=
+-\frac{1}{r}(-r)e^{-rt}
+=
+e^{-rt}.
+\]
+
+\textbf{Step 7: Evaluating the improper integral}
+
+Now that we have found the antiderivative, we can return 
+to our original question and consider the bounds of integration.
+
+\[
+\int_0^\infty e^{-rt}\,dt
+\]
+
+First, evaluate the integral over a finite interval.
+
+\begin{align*}
+\int_0^T e^{-rt}\,dt
+&=
+\left[-\frac{1}{r}e^{-rt}\right]_0^T\\
+&=
+-\frac{1}{r}e^{-rT}
++\frac{1}{r}e^0\\
+&=
+\frac{1-e^{-rT}}{r}
+\end{align*}
+
+Next, take the limit as $T$ approaches infinity.
+
+\[
+\int_0^\infty e^{-rt}\,dt
+=
+\lim_{T\to\infty}
+\frac{1-e^{-rT}}{r}.
+\]
+
+Because $r>0$, as $T\to\infty$ the exponent $rT$ 
+approaches infinity. Rewriting the negative exponent 
+as a reciprocal gives
+
+\[
+\lim_{T\to\infty}e^{-rT}
+=
+\lim_{T\to\infty}\frac{1}{e^{rT}}
+=0.
+\]
+
+Intuitively, as the denominator grows without bound, 
+the fraction becomes arbitrarily small and approaches zero.
+
+Therefore,
+
+\[
+\int_0^\infty e^{-rt}\,dt=\frac{1}{r}.
+\]
+
+Although we are integrating over an infinitely long period 
+of time, the total area under the curve here is finite. We say 
+that this improper integral \textbf{converges}.
+
+
+\section{Integration by Parts (IBP)}
+
+Just as integration by substitution is the reverse of the chain rule,
+integration by parts is the reverse of the product rule.
+
+The intuition behind integration by parts is that we can use algebra
+to transform an integral that is difficult to solve into an integral
+that is easier to solve. Rather than directly integrating the product
+of two functions, we rearrange the expression using what we already
+know about differentiation.
+
+
+Consider a function $z(x)$ that is the product of two 
+differentiable functions.
+
+\[
+z(x) = F(x)G(x)
+\]
+
+Using the product rule, we can differentiate this function.
+
+\[
+z'(x) = F'(x)G(x) + F(x)G'(x)
+\]
+
+Integrating both sides with respect to $x$ gives us
+
+\[
+\int z'(x)\,dx
+=
+\int F'(x)G(x)\,dx
++
+\int F(x)G'(x)\,dx.
+\]
+
+Recall that differentiation and integration are inverse 
+operations. Since $z'(x)$ is the derivative of $z(x)$, 
+integrating $z'(x)$ gives us back the original function 
+up to a constant of integration.
+
+\[
+\int z'(x)\,dx = z(x)
+\]
+
+Substituting this into our equation gives
+
+\[
+z(x)
+=
+\int F'(x)G(x)\,dx
++
+\int F(x)G'(x)\,dx.
+\]
+
+Remember that we originally defined $z(x)$ as the product 
+of two functions. Therefore, substituting this back into our 
+equation gives
+
+\[
+F(x)G(x)
+=
+\int F'(x)G(x)\,dx
++
+\int F(x)G'(x)\,dx.
+\]
+
+Rearranging to isolate the second integral gives
+
+\[
+\int F(x)G'(x)\,dx
+=
+F(x)G(x)-\int F'(x)G(x)\,dx
+\]
+
+This is the integration by parts formula. Notice that we 
+have not actually evaluated an integral. Instead, we have 
+used the product rule and algebra to rewrite one integral 
+in terms of another (hopefully simpler) integral by differentiating one function and integrating the other.
+
+You will often see this in $u$ and $v$ notation where
+\[
+\begin{aligned}
+u &= F(x), & dv &= G'(x)\,dx, \\
+du &= F'(x)\,dx, & v &= G(x).
+\end{aligned}
+\]
+
+Substituting these expressions into our formula gives us
+
+\[
+\boxed{\int u\,dv = vu - \int v\,du}
+\]
+
+Our goal is to choose $u$ and $dv$ such that the new integral, 
+$\int v\,du$, is easier to evaluate than the original integral.
+
+\subsection{Choosing $u$ and $dv$}
+
+The most important step in integration by parts is deciding 
+which part of the integrand should be $u$ and which should be 
+$dv$.
+
+A useful mnemonic for choosing $u$ is \textbf{LIATE}:
+
+\begin{enumerate}
+    \item[\textbf{L}]- Log functions: $\ln(x)$
+    \item[\textbf{I}]- Inverse trig functions: $\arctan(x)$
+    \item[\textbf{A}]- Algebraic functions: $x,\ x^2,\ \sqrt{x}$
+    \item[\textbf{T}]- Trig functions: $\sin(x),\ \cos(x)$
+    \item[\textbf{E}]- Exponential functions: $e^x,\ 2^x$
+\end{enumerate}
+
+To remember this mnemonic, Eli suggested thinking that if you have to look up the trig rules, you'll be \textit{LIATE} (late). Since we will rarely encounter inverse trigonometric functions in this class, the extra ``I'' is less important. I learned this mnemonic as \textbf{L}earning \textbf{I}ntegration \textbf{A}lways \textbf{T}akes \textbf{E}ffort if that is an easier way for you to remember. Generally, we choose $u$ to be the function that appears first in the LIATE list. The remaining part of the integrand, including $dx$, becomes $dv$. The reason for this ordering is that we want $u$ to become simpler when differentiated and we want $dv$ to be relatively easy to integrate.
+
+\textbf{Note:} LIATE is a rule of thumb and not a hard and fast mathematical rule. There are cases where following LIATE will not produce the simplest/easiest-to-deal-with integral.
+
+\subsection{Steps for Integration by Parts}
+
+\begin{enumerate}
+    \item Choose $u$ using LIATE.
+    \item Assign the remaining part of the integrand to $dv$.
+    \item Differentiate $u$ to get $du$.
+    \item Integrate $dv$ to get $v$.
+    \item Substitute into $\int u\,dv = vu - \int v\,du$.
+    \item Evaluate the resulting integral and add the constant 
+    of integration.
+\end{enumerate}
+
+\subsection{Example}
+
+Consider the following integral:
+
+\[
+\int xe^x\,dx.
+\]
+
+\textbf{Step 1: Choose $u$ using LIATE}
+
+Using LIATE, we'll choose $x$ as $u$ because algebraic functions 
+come before exponential functions.
+\[u = x\]
+
+\textbf{Step 2: Assign the remaining part of the integrand to $dv$.}
+\[dv = e^x\,dx\]
+
+\textbf{Step 3: Differentiate $u$ to get $du$.}
+
+\[
+\begin{aligned}
+u &= x,\\
+du &= dx.
+\end{aligned}
+\]
+
+\textbf{Step 4: Integrate $dv$ to get $v$.}
+
+\[
+\begin{aligned}
+dv &= e^x\,dx,\\
+v &= e^x.
+\end{aligned}
+\]
+
+\textbf{Step 5: Substitute into $\int u\,dv = vu - \int v\,du$.}
+
+Applying the integration by parts formula gives us
+
+\[
+\int xe^x\,dx
+=
+xe^x-\int e^x\,dx.
+\]
+
+Notice that the integral on the right-hand side is easier to 
+evaluate than the original integral. \\
+
+\textbf{Step 6: Evaluate the resulting integral and add the constant 
+    of integration.}
+
+\[
+\int xe^x\,dx = xe^x-e^x+C
+\]
+
+We can check our answer again by differentiating it using the 
+product rule.
+
+\[
+\frac{d}{dx}(xe^x-e^x)
+=
+e^x+xe^x-e^x
+=
+xe^x.
+\]
+
+\subsection{Integration by Parts with Definite Integrals}
+
+For definite integrals, the same formula applies but we have to
+evaluate the product $vu$ at the upper and lower bounds.
+
+\[
+\int_a^b u\,dv
+=
+\left[vu\right]_a^b-\int_a^b v\,du
+\]
+
+For example,
+
+\[
+\begin{aligned}
+\int_0^1 xe^x\,dx
+&=\left[xe^x\right]_0^1-\int_0^1 e^x\,dx\\
+&=\left[xe^x\right]_0^1-\left[e^x\right]_0^1\\
+& =[(1)(e^1) - (0)(e^0)] -[e^1 - e^0]\\
+&=e-(e-1)\\
+&=1.
+\end{aligned}
+\]
+
+
+\end{document}
