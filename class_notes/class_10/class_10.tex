@@ -1,0 +1,371 @@
+\documentclass[12pt]{article}
+
+\usepackage[paper=letterpaper,margin=2.5cm]{geometry} % Set Margins
+
+%% Math and math fonts
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{bbold} % for \mathbbm{1}
+
+% date
+\usepackage[nodayofweek]{datetime}
+
+% Color
+\usepackage{color, xcolor}
+
+% Misc
+\usepackage{environ}  % \collect@body in asmmath
+\usepackage{graphicx} % \includegraphics options
+\usepackage{mdframed} % text boxes
+\usepackage{indentfirst} % Indent first paragraph after section header
+\usepackage[shortlabels]{enumitem} % Control enumerate items with [(a)]
+\usepackage{comment} % Comments
+\usepackage{fancyhdr} % Headers and footers
+
+% Tables
+\usepackage{array}
+
+% Sub-figures and figure placement
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float} 
+
+% Graphing
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz}
+
+% Title Placement
+\usepackage{titling}
+\setlength{\droptitle}{-6em}
+\setlength{\headheight}{15pt}
+
+%set indent to 
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+% Hyper refs
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor  = blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor = blue,
+    anchorcolor = blue
+}
+
+% % Citation management
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+\setcitestyle{authordate,open={(},close={)}}
+
+%% Plots
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+% % Move the header up
+\usepackage{titling}
+%\posttitle{\par\centering}
+\preauthor{\centering\normalsize}
+\postauthor{\par\centering\vspace{-1em}}
+\predate{\centering\normalsize}
+\postdate{\par\centering\vspace{-1em}}
+
+% ----------------------------------------
+% TITLE
+% ----------------------------------------
+
+\pagestyle{fancy}
+
+\lhead{Camacho}
+\chead{Class 10}
+\rhead{FAME}
+
+\title{FAME Class 10 Notes -- Aggregation and Comparisons in Environmental Systems}
+\author{Mariana Camacho}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+\section{Integration examples}
+\subsection{Example 1}
+
+Let's solve the following integral: $\int_{2}^{5} \ln(x) \, dx$
+
+\subsubsection{Method 1: approximation}
+What would a picture of this look like?
+
+\begin{tikzpicture}
+  \begin{axis}[
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=0, xmax=7,
+    ymin=-2, ymax=2.5,
+    samples=200,
+    xtick={1, 2, 5},
+    xticklabels={$1$, $2$, $5$}
+  ]
+    % Main curve
+    \addplot[name path=curve, thick, blue, smooth, domain=0.05:7] {ln(x)};
+    
+    % Invisible path along the x-axis (y = 0)
+    \addplot[name path=axis, draw=none, domain=0.05:7] {0};
+    
+    % Shaded integral area from x = 2 to x = 5
+    \addplot[blue!20] fill between[
+      of=curve and axis,
+      soft clip={domain=2:5}
+    ];
+    
+    % Dashed vertical bound lines at x = 2 and x = 5
+    \draw[dashed, gray] (axis cs:2,0) -- (axis cs:2,{ln(2)});
+    \draw[dashed, gray] (axis cs:5,0) -- (axis cs:5,{ln(5)});
+    
+    % Label centered inside the shaded region
+    \node at (axis cs:3.6, 0.55) {$\int_2^5 \ln(x)\,dx$};
+  \end{axis}
+\end{tikzpicture}
+
+How would we estimate this? For example, take the rectangle between 2 and 5, and 0 and ln(2). The area will be \((5-2)*ln(2)=3ln(2)\).
+
+\begin{tikzpicture}
+  \begin{axis}[
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=0, xmax=7,
+    ymin=-2, ymax=2.5,
+    samples=200,
+    xtick={1, 2, 5},
+    xticklabels={$1$, $2$, $5$},
+    ytick={0.6931, 1.6094},
+    yticklabels={$\ln(2)$, $\ln(5)$}
+  ]
+    % Main curve
+    \addplot[name path=curve, thick, blue, smooth, domain=0.05:7] {ln(x)};
+    
+    % Invisible path along the x-axis (y = 0)
+    \addplot[name path=axis, draw=none, domain=0.05:7] {0};
+    
+    % Shaded integral area from x = 2 to x = 5
+    \addplot[blue!20] fill between[
+      of=curve and axis,
+      soft clip={domain=2:5}
+    ];
+    
+    % Box between x = 2..5 and y = 0..ln(2)
+    \draw[thick, red, fill=red!15, fill opacity=0.6] 
+      (axis cs:2,0) rectangle (axis cs:5,{ln(2)});
+    
+    % Dashed vertical bound line at x = 5 up to ln(5)
+    \draw[dashed, gray] (axis cs:5,{ln(2)}) -- (axis cs:5,{ln(5)});
+    
+    % Horizontal guide line at y = ln(2) to the y-axis
+    \draw[dashed, gray] (axis cs:0,{ln(2)}) -- (axis cs:2,{ln(2)});
+    
+    % Labels for the upper integral portion and the box
+    \node[red!80!black] at (axis cs:3.5, 0.35) {$3\ln(2)$};
+  \end{axis}
+\end{tikzpicture}
+
+We can approximate the remaining area. 
+
+\begin{tikzpicture}
+  \begin{axis}[
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$y$},
+    xmin=0, xmax=7,
+    ymin=-2, ymax=2.5,
+    samples=200,
+    xtick={1, 2, 5},
+    xticklabels={$1$, $2$, $5$},
+    ytick={0.6931, 1.6094},
+    yticklabels={$\ln(2)$, $\ln(5)$}
+  ]
+    % Main curve
+    \addplot[name path=curve, thick, blue, smooth, domain=0.05:7] {ln(x)};
+    
+    % Invisible path along the x-axis (y = 0)
+    \addplot[name path=axis, draw=none, domain=0.05:7] {0};
+    
+    % Shaded integral area from x = 2 to x = 5
+    \addplot[blue!20] fill between[
+      of=curve and axis,
+      soft clip={domain=2:5}
+    ];
+    
+    % Rectangle between x = 2..5 and y = 0..ln(2) (no label inside)
+    \draw[thick, red, fill=red!15, fill opacity=0.55] 
+      (axis cs:2,0) rectangle (axis cs:5,{ln(2)});
+    
+    % Right triangle between x = 2..5 and y = ln(2)..ln(5)
+    \draw[thick, green!60!black, fill=green!20, fill opacity=0.55] 
+      (axis cs:2,{ln(2)}) -- (axis cs:5,{ln(2)}) -- (axis cs:5,{ln(5)}) -- cycle;
+    
+    % Horizontal guide lines to the y-axis
+    \draw[dashed, gray] (axis cs:0,{ln(2)}) -- (axis cs:2,{ln(2)});
+    \draw[dashed, gray] (axis cs:0,{ln(5)}) -- (axis cs:5,{ln(5)});
+    
+  \end{axis}
+\end{tikzpicture}
+
+We know that the area will be less than the area of the rectangle, \((5-2)*[ln(5)-ln(2)]=3[ln(5)-ln(2)]\). If we approximate it as a triangle, it would be \(1/2*3[ln(5)-ln(2)]=3/2[ln(5)-ln(2)]\). This would be very close to the precise answer, and would be good enough for something like the landscaping example that we covered in a previous class. 
+
+\subsubsection{Method 2: integration}
+How would we solve this? Recall the formula for integration by parts:
+
+\(\int u \, dv = uv - \int v \, du\)
+
+Now, we need to figure out all the components. We can make a table:
+
+\(u =\)\\
+\(v =\)\\
+\(du =\)\\
+\(dv =\)
+
+Recall the pneumonic for picking u: u-LIATE. In this case, we pick:
+
+\(u =ln(x)\)\\
+\(v = x\)\\
+\(du = \frac{1}{x} dx\)\\
+\(dv = dx\)
+
+Now, let's plug everything in:
+
+\(\int ln(x) \, dx = xln(x) - \int x \, \frac{1}{x} dx\)
+
+Is there anything that we can simplify? Yes! Let's simplify the second term.
+
+\(\int ln(x) \, dx = xln(x) - \int 1 \, dx\)
+
+Now, we can take out the constant:
+
+\(xln(x) - 1 \int  \, dx\)
+
+Finally, let's evaluate the second integral:
+
+\(xln(x) - x +C\)
+
+We can differentiate our answer to check our work. For the first term, remember to use the product rule.
+
+\( \frac{d}{dx}(xln(x) - x +C)=ln(x)+x*\frac{1}{x}-1=ln(x)+1-1=ln(x)\)
+
+Notice that we ended up where we started, so our integral is correct. 
+
+\subsection{Example 2}
+
+Let's think about a forest, with a pest that has growth rate \(\dot{N}=\frac{dN}{dt}=rN(t)\). If we're interested in finding out how much pest we have at time T, we would set up an integral. First, we grab the last two terms of our equation:
+
+\(\frac{dN}{dt}=rN(t)\)
+
+Next, we multiply both sides by $dt$:
+
+\(dN=rN(t)dt\)
+
+Now, we divide both sides by $N(t)$:
+
+\(\frac{dN}{N(t)}=rdt\)
+
+Now, we add the integral sign and the bounds of integration:
+
+\(\int_{N(0)}^{N(T)}\frac{dN}{N(t)}=\int_{0}^{T}rdt\)
+
+Note that $r$ is a constant, so we can take it out of the integral:
+
+\(\int_{N(0)}^{N(T)}\frac{dN}{N(t)}=r\int_{0}^{T}dt\)
+
+Next, we can evaluate the integral on the RHS:
+
+\(\int_{N(0)}^{N(T)}\frac{dN}{N(t)}=r \Big|_0^T \rightarrow \int_{N(0)}^{N(T)}\frac{dN}{N(t)}=rT\)
+
+Now, let's work on the LHS. First, we recognize that the integral of $
+\frac{1}{x}$ is $ln(x)$. 
+
+\( \Big|_{N(0)}^{N(T)} ln(x)=rT \rightarrow ln(N(T))-ln(N(0))=rT \)
+
+We can use the rules of logs to simplify this further:
+
+\( ln(\frac{N(T)}{N(0)})=rT \) (1)
+
+Finally, we can solve for $T$:
+
+\( T= \frac{1}{r} ln(\frac{N(T)}{N(0)})\)
+
+Sidebar - note that if we apply the exponential function to both sides of equation (1), we get that:
+
+\( e^{ln(\frac{N(T)}{N(0)})}=e^{rT} \rightarrow \frac{N(T)}{N(0)}=e^{rT} \rightarrow N(T)=N(0)e^{rT}\)
+
+This equation answers a different question: the amount of pests that we have at time T. 
+
+\textbf{Tip for exam:} pay attention to the units of what the question is asking for. For example, in this case, we should get an answer in units of time. 
+
+\section{Using integrals to make comparisons}
+
+What is an expectation: $\mathbb{E}[Y]$?. We often think of $Y$ as a \textbf{random variable} - a function that describes a set of potential outcomes. 
+
+Random variables can be \textbf{discrete} or \textbf{continuous}, depending on how they're measured. Discrete variables are typically measured in counting numbers, and continuous variables are measured in the real numbers. For discrete random variables, we have \textbf{probability distributions}; for continuous variables, we have \textbf{probability density functions}. 
+
+A common probability density function is the \textbf{bell curve}. 
+
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xmin=-4, xmax=4,
+    ymin=0, ymax=0.45,
+    no markers,
+    samples=100,
+    width=12cm,
+    height=7cm,
+    domain=-4:4,
+]
+\addplot[thick, blue] 
+    {1/sqrt(2*pi)*exp(-x^2/2)};
+\end{axis}
+\end{tikzpicture}
+
+The formula for this probability density function is:
+
+\(f(y) = \frac{1}{\sigma\sqrt{2\pi}}
+\exp\left(-\frac{(y-\mu)^2}{2\sigma^2}\right)\)
+
+For the curve above, $\mu=0$ and $\sigma^2=\sigma=1$. 
+
+Let's try to solve:
+
+\(\int_{-\infty}^{\infty}
+\frac{1}{\sigma\sqrt{2\pi}}
+\exp\left(-\frac{(y-\mu)^2}{2\sigma^2}\right)
+\,dy\)
+
+This is a very complicated function, so it will be very hard to integrate, but due to the rules of probability density functions, we know that:
+
+\(\int_{-\infty}^{\infty}
+\frac{1}{\sigma\sqrt{2\pi}}
+\exp\left(-\frac{(y-\mu)^2}{2\sigma^2}\right)
+\,dy=1\)
+
+Because the function is continuous, the probability of observing any exact value is zero. Probability is instead measured over an interval of values (the area under the density curve).
+
+Let's try to rewrite the integral in a simpler way. Let's set:
+
+\(A=\frac{1}{\sigma\sqrt{2\pi}}\)
+
+and consequently:
+
+\(A \int_{-\infty}^{\infty}
+\exp\left(-\frac{(y-\mu)^2}{2\sigma^2}\right)
+\,dy\)
+
+This looks a lot simpler than what we started out with. 
+
+\section{Plan for next week}
+
+Next Tuesday, we're going to talk about how we can use integrals to think about statistics. Thursday will be a review session for the entire course. 
+
+\end{document}
