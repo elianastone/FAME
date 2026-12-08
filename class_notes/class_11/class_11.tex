@@ -1,0 +1,295 @@
+\documentclass[12pt]{article}
+
+\usepackage[paper=letterpaper,margin=2.5cm]{geometry} % Set Margins
+
+%% Math and math fonts
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{bbold} % for \mathbbm{1}
+
+% date
+\usepackage[nodayofweek]{datetime}
+
+% Color
+\usepackage{color, xcolor}
+
+% Misc
+\usepackage{environ}  % \collect@body in asmmath
+\usepackage{graphicx} % \includegraphics options
+\usepackage{mdframed} % text boxes
+\usepackage{indentfirst} % Indent first paragraph after section header
+\usepackage[shortlabels]{enumitem} % Control enumerate items with [(a)]
+\usepackage{comment} % Comments
+\usepackage{fancyhdr} % Headers and footers
+
+% Tables
+\usepackage{array}
+
+% Sub-figures and figure placement
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float} 
+
+% Graphing
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz}
+
+% Title Placement
+\usepackage{titling}
+\setlength{\droptitle}{-6em}
+\setlength{\headheight}{15pt}
+
+%set indent to 
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+% Hyper refs
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor  = blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor = blue,
+    anchorcolor = blue
+}
+
+% % Citation management
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+\setcitestyle{authordate,open={(},close={)}}
+
+%% Plots
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+% % Move the header up
+\usepackage{titling}
+%\posttitle{\par\centering}
+\preauthor{\centering\normalsize}
+\postauthor{\par\centering\vspace{-1em}}
+\predate{\centering\normalsize}
+\postdate{\par\centering\vspace{-1em}}
+
+% ----------------------------------------
+% TITLE
+% ----------------------------------------
+
+\pagestyle{fancy}
+
+\lhead{Camacho}
+\chead{Class 11}
+\rhead{FAME}
+
+\title{FAME Class 11 Notes -- Aggregation and Comparisons in Environmental Systems}
+\author{Mariana Camacho}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Announcements}
+Today, we will focus on the connection between \textbf{integrals and probability}. Thursday we will cover some additional content that will not be in the final. 
+
+We will have a final review session on December 14 from 9:15-11:45 at Kroon G01. The final exam will be on December 16 from 9-12 at Sage 24. 
+
+\section{Review from last class: intro to probability}
+
+Recall that for discrete random variables, we have \textbf{probability distributions}, while for continuous random variables, we have \textbf{probability density functions}.
+
+\subsection{Probability distributions}
+
+Let's start with an example. We can think of the probability distribution for the role of a dice, with possible values being the integers between 1 and 6. We can assign a probability to x being equal to each of the 6 values.  
+
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm,
+    height=7cm,
+    axis lines=left,
+    xmin=0.5, xmax=7,
+    ymin=0, ymax=0.30,
+    xlabel={},
+    ylabel={$f(x)$},
+    xtick={1,2,3,4,5,6,7},
+    ytick={0.05,0.10,0.15,0.20,0.25},
+    yminorticks=false,
+    xminorticks=false,
+    tick align=outside,
+    axis line style={thick},
+    tick style={black},
+    yticklabel style={font=\small},
+    xticklabel style={font=\small},
+    clip=false,
+]
+
+% Normalized probability density histogram
+\addplot+[
+    ybar interval,
+    mark=no,
+    fill=gray!15,
+    draw=black,
+    line width=0.8pt,
+] coordinates {
+    (0.5,0.08333)
+    (1.5,0.25)
+    (2.5,0.25)
+    (3.5,0.16667)
+    (4.5,0.16667)
+    (5.5,0.08333)
+    (6.5,0)
+};
+
+\end{axis}
+\end{tikzpicture}
+
+
+\subsection{Probability density functions}
+Below is an example of a probability density function:
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm,
+    height=7cm,
+    axis lines=left,
+    xmin=0, xmax=2.6,
+    ymin=0, ymax=0.04,
+    xlabel={$x$},
+    ylabel={$f(x)$},
+    xtick={0.5,1.0,1.5,2.0,2.5},
+    ytick=\empty,
+    axis line style={thick},
+    tick style={black},
+    xlabel style={at={(axis description cs:1,0)}, anchor=west},
+    ylabel style={font=\normalsize},
+    clip=false,
+]
+
+% Right-skewed density curve
+\addplot[
+    domain=0:2.6,
+    samples=200,
+    smooth,
+    thick,
+    black,
+] {0.5*x^2*exp(-x/0.35)};
+
+\end{axis}
+\end{tikzpicture}
+
+Note that the in this case, the probability of x being equal to any specific point is zero. We can only calculate the probability of x being between values a and b.
+
+\section{Discount rates}
+We will focus on the mathematics of discounting. When economists talk about discounting, they're primarily saying that all else equal, we would prefer to have good stuff today than tomorrow. We \textbf{discount} the future. 
+
+The question discounting asks is: how much more money would we have to give you in the future to give up 10 dollars today? We typically use the following notation:
+
+\( \int_0^\infty e^{-\delta t} m \, dt \)
+
+How would we \textbf{simplify} this integral? (Note that there is no equal sign, so we can't say that we're solving the integral). First, we take out the constant. 
+
+\(m \int_0^\infty e^{-\delta t}  \, dt \)
+
+Then we use substitution:
+
+\(u=-\delta t\)
+\( \frac{du}{dt}=-\delta \rightarrow \frac{du}{-\delta}=dt\)
+
+\(m \int_0^\infty e^{u}  \, \frac{du}{-\delta} =
+\frac{-m}{\delta} \int_0^\infty e^{u}  \, du = 
+\frac{-m}{\delta}e^u \)
+
+Now, let's plug $u$ and the bounds of integration back in:
+
+\(-\frac{m}{\delta}e^{-\delta t}
+\Bigg|_0^\infty
+=
+-\frac{m}{\delta}
+\left(e^{-\delta\infty}-e^0\right)
+=
+-\frac{m}{\delta}(0-1)=\frac{m}{\delta}\)
+
+\textbf{Helpful tip}: How do we know that we should use integration by substitution here? We can see integration by substitution as un-doing the chain rule, and we can think of integration by parts as un-doing the product rule. Choosing the right method gets easier with practice. 
+
+\subsection{Discounting and sustainability}
+
+Discounting is critical for the concept of \textbf{sustainability}. When we're thinking about the future, we need a way to convert future benefits into units of today's benefits: this is what discounting helps us do. 
+
+\section{More on probability}
+\subsection{Another example}
+
+Last class, we talked about the \textbf{normal distribution}. Now, we're going to look at a different example:
+
+\[
+\int_0^\infty 2y e^{-y^2}\,dy \rightarrow 2\int_0^\infty y e^{-y^2}\,dy
+\]
+
+This is a probability density function that has support from zero to infinity. The \textbf{support} is the range over which this is a valid function.
+
+What would it take for this to be a proper probability density function? It needs to integrate to one over the entire range of the support. Let's verify this, using integration by substitution:
+
+\(u=-y^2\)
+\(\frac{du}{dy}=-2y \rightarrow dy=\frac{du}{-2y}\)
+
+Plugging this back into the original integral, we get that:
+
+\[
+-\frac{2}{2}\int_0^\infty y e^{u}\,\frac{du}{y} = 
+-\int_0^\infty e^{u}\,du= -e^u
+\]
+
+Now, let's plug in u and the bounds of integration:
+
+\(-e^{-y^2}
+\Bigg|_0^\infty
+=-e^{-(\infty)^2} - (-e^{-(0)^2})=0-(-1)=1 \)
+
+The integral is equal to one, so this is a proper probability density function. 
+
+\subsection{Finding the median}
+How do we solve for the median? We can set this up as an integral:
+
+\[
+\int_0^x 2y e^{-y^2}\,dy=0.5 \rightarrow -(e^{-x^2}-e^0)=0.5
+\]
+
+\subsection{Finding the mean}
+Finding the mean is very different. The mean is the \textbf{expectation} of the function. 
+
+If we have a \textbf{discrete distribution}, we do a weighted sum of the values and their probabilities. 
+
+\[
+\mathbb{E}[Y]=\sum_y y\,P(Y=y)
+\]
+
+For a \textbf{continuous distribution}, the general form would be:
+
+\[\mathbb{E}[Y]=\int_\Omega yf(y),dy\]
+
+For our running example, it would be:
+
+\[\mathbb{E}[Y]=\int_0^{\infty} y2y e^{-y^2}\,dy\]
+
+This integral doesn't have a closed form solution. We're not going to solve this type of integral in this class, but in a more advanced course we will do so numerically, and find that it's equal to $ \frac{\sqrt{\pi}}{2} $.
+
+\subsection{Finding the variance}
+
+The general formula for the variance is: \(V(Y)=\mathbb{E}[Y^2]-{\mathbb{E}[Y]}^2\)
+
+Note that the first and the second term are not the same because of Jensen's inequality. How would we write this as an integral?
+
+\(V(Y)=\int_\Omega y^2f(y),dy-[\int_\Omega yf(y),dy]^2\)
+
+We often call the expectation the \textbf{first moment} and the variance the \textbf{second moment}.
+
+\subsection{Distribution and environmental justice}
+
+We can use this same exact thinking to think about the distribution of different human attributes. We can use \textbf{multidimensional distributions} to take means. 
+
+We often hear politicians talking about the average person, but it's important to think about which dimension we're averaging out, since no person will be average in all dimensions simultaneously. 
+
+In this class, we're not going to work on multivariate distributions, but we want to highlight them as an important tool for topics such as environmental justice. 
+
+\end{document}
