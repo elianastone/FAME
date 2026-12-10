@@ -55,3 +55,9 @@ Email: mariana.camacho\@yale.edu & eliana.stone\@yale.edu
 
 ### Integration Rules Cheat Sheet
 - [handout](resources/integration_rules.pdf)
+
+### Class Ten (Dec 3) -- Aggregation and Comparisons in Environmental Systems
+- [class notes](class_notes/class_10/class_10.pdf): Additional integrations methods, random variables, probability density functions
+
+### Class Eleven (Dec 8) -- Aggregation and Comparisons in Environmental Systems
+- [class notes](class_notes/class_11/class_11.pdf): Probability, probability density functions, discount rates, distribution and environmental justice
