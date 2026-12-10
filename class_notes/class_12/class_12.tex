@@ -1,0 +1,166 @@
+\documentclass[12pt]{article}
+
+\usepackage[paper=letterpaper,margin=2.5cm]{geometry} % Set Margins
+
+%% Math and math fonts
+\usepackage{amsmath, amsthm, amssymb, amsfonts}
+\usepackage{bbold} % for \mathbbm{1}
+
+% date
+\usepackage[nodayofweek]{datetime}
+
+% Color
+\usepackage{color, xcolor}
+
+% Misc
+\usepackage{environ}  % \collect@body in asmmath
+\usepackage{graphicx} % \includegraphics options
+\usepackage{mdframed} % text boxes
+\usepackage{indentfirst} % Indent first paragraph after section header
+\usepackage[shortlabels]{enumitem} % Control enumerate items with [(a)]
+\usepackage{comment} % Comments
+\usepackage{fancyhdr} % Headers and footers
+
+% Tables
+\usepackage{array}
+
+% Sub-figures and figure placement
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float} 
+
+% Graphing
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{tikz}
+
+% Title Placement
+\usepackage{titling}
+\setlength{\droptitle}{-6em}
+\setlength{\headheight}{15pt}
+
+%set indent to 
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+
+% Hyper refs
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor  = blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor = blue,
+    anchorcolor = blue
+}
+
+% % Citation management
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+\setcitestyle{authordate,open={(},close={)}}
+
+%% Plots
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+% % Move the header up
+\usepackage{titling}
+%\posttitle{\par\centering}
+\preauthor{\centering\normalsize}
+\postauthor{\par\centering\vspace{-1em}}
+\predate{\centering\normalsize}
+\postdate{\par\centering\vspace{-1em}}
+
+% ----------------------------------------
+% TITLE
+% ----------------------------------------
+
+\pagestyle{fancy}
+
+\lhead{Camacho}
+\chead{Class 12}
+\rhead{FAME}
+
+\title{FAME Class 12 Notes -- Aggregation and Comparisons in Environmental Systems}
+\author{Mariana Camacho}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Announcements}
+We posted problem set 3 takes 2 and 3 simultaneously so that people can work at their own pace, and have all the material by Monday. Please follow the order and don't look at the answer key before you get to take 3. 
+
+Today will be the last regular class. We will have a final review session on December 14 from 9:15-11:45 at Kroon G01. The final exam will be on December 16 from 9-12 at Sage 24. 
+
+\subsection{Final exam}
+You will have 3 hours to complete the exam. The first page will include a set of instructions. Eli will post the instructions ahead of time so that you can review them and ask questions on Monday. 
+
+The exam covers all the material for the class. You can look at your notes, consult the book (\textit{E: The Story of a Number}) and bring your laptop to consult websites, such as Wikipedia and Desmos. For 6 of the 7 questions you can use a Chatbot, following the instructions. You cannot talk to other people. 
+
+Please start each numbered question in a new page in the blue book. We will note this in the instructions. 
+
+\textbf{Tip:} bring a calculator if you don't plan to use a computer (we expect the main computer use to be an Excel spreadsheet). Information sheets with derivative rules, rules of logs, and the main concepts that we covered in class would also be helpful. 
+
+\section{Review session}
+
+\subsection{Math as creative reasoning and for relationships}
+
+The first topic that we covered in this class was math for relationships and models. Some of the key ideas were units, dimensions, linear algebra and rules for working with matrices, the idea of a matrix inverse, creativity in math (e.g. making up intermediate variables), and logs and exponents. 
+
+When we think of \textbf{logs and exponents}, we should think of percentage changes. 
+
+We should think of rules of logs as a yellow flag, a point to slow down and work carefully. 3 and 5 are good numbers for us to test out if we're applying the rules correctly.
+
+For example:
+
+\(ln(AB)=ln(A)+ln(B)\)
+
+We can verify using 3 and 5:
+
+\(ln(3*5)=ln(3)+ln(5)\)
+
+Another example:
+
+\(ln(\frac{A}{B})=ln(A)-ln(B)\)
+
+We can verify using 3 and 5:
+
+\(ln(\frac{3}{5})=ln(3)-ln(5)\)
+
+\subsection{Math of environmental change}
+
+When we're thinking about environmental change, we often use \textbf{derivatives}. A common use of derivatives is \textbf{optimization}: maximizing or minimizing. We know that when the derivative is zero, we're at a maximum or minimum, and we can look at the second derivative to determine concavity and convexity.
+
+What is the problem that we're solving when we're using a \textbf{mean}? We're minimizing the sum of the difference of squares. 
+
+Why do we care about \textbf{Taylor approximations}? They allow us to construct predictions from data that we already have. This works really well within the range of the data, but works less well as we go beyond the data (e.g.  climate change predictions). 
+
+What shape would be a \textbf{first order} Taylor approximation? A line. What about a \textbf{second order}? A parabola. 
+
+\subsection{Math for aggregation and comparisons}
+What are some of the things that we use integration for? Summing up rates of change, calculating areas, and calculating probabilities. 
+
+If we want to prove that a function is a \textbf{proper probability density function}, we need to prove that it \textbf{integrates to 1}. 
+
+Is there a formal relationship between integrals and derivatives? Yes! The \textbf{Fundamental Theorem of Calculus}: 
+
+\(\int f'(x)\,dx = f(x) + C\)
+
+Let's work through an example of integration:
+
+\(\int x^{2x^2}\,dx\)
+
+\(u = 2x^2\)
+
+\(\frac{du}{dx} = 4x \rightarrow dx=\frac{du}{4x}= \frac{1}{4x}du\)
+
+Now, let's plug $u$ and $du$ back into the original integral:
+
+\(\int x^{u}\,\frac{1}{4x}du \rightarrow \frac{1}{4}\int x^{u-1}\,du\)
+
+Here, substitution didn't help us much. If we needed to solve this in real life, we could try solving this numerically; however, we're not covering this tool in this class. If we needed this to prove a theorem, we could also use an arbitrarily large Taylor series approximation, because polynomials are easy to approximate. This serves as a good example of how to proceed when we can't find an algebraic solution for an integral. 
+
+\end{document}
